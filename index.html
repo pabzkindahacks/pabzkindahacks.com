@@ -599,7 +599,7 @@
     <div class="certs-grid">
 
       <!-- Network+ with Credly badge -->
-      <div class="cert-card has-badge" onclick="openBadge()">
+      <div class="cert-card has-badge">
         <div class="cert-icon">CompTIA</div>
         <div class="cert-emblem">
           <img
@@ -611,7 +611,7 @@
         <div class="cert-name">Network+</div>
         <div class="cert-issuer">CompTIA</div>
         <div class="cert-status earned">✓ EARNED</div>
-        <a class="badge-trigger" onclick="event.stopPropagation(); openBadge()">
+        <a class="badge-trigger" href="javascript:void(0)" onclick="openBadge()">
           <svg class="badge-trigger-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/>
             <path d="M6 20c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -761,7 +761,7 @@
           data-share-badge-host="https://www.credly.com">
         </div>
       </div>
-      
+      <a
         class="badge-verify-link"
         href="https://www.credly.com/badges/685510f8-7796-492a-82ce-2b893035f1ba/public_url"
         target="_blank"
@@ -771,6 +771,7 @@
     </div>
   </div>
 
+  <!-- Credly embed script (loads lazily when modal opens) -->
   <script>
     let credlyLoaded = false;
 
@@ -782,3 +783,25 @@
         script.src = '//cdn.credly.com/assets/utilities/embed.js';
         script.async = true;
         document.body.appendChild(script);
+        credlyLoaded = true;
+      }
+    }
+
+    function closeBadge(e) {
+      if (e.target === document.getElementById('badgeModal')) {
+        closeBadgeBtn();
+      }
+    }
+
+    function closeBadgeBtn() {
+      document.getElementById('badgeModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeBadgeBtn();
+    });
+  </script>
+
+</body>
+</html>
