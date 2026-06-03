@@ -32,7 +32,6 @@
       overflow-x: hidden;
     }
 
-    /* ── NOISE OVERLAY ── */
     body::before {
       content: '';
       position: fixed;
@@ -43,7 +42,6 @@
       opacity: 0.4;
     }
 
-    /* ── SCANLINES ── */
     body::after {
       content: '';
       position: fixed;
@@ -59,7 +57,6 @@
       z-index: 0;
     }
 
-    /* ── NAV ── */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -100,7 +97,6 @@
 
     nav a:hover { color: var(--green); }
 
-    /* ── HERO ── */
     .hero {
       position: relative;
       z-index: 1;
@@ -192,7 +188,6 @@
 
     .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); background: transparent; }
 
-    /* ── SECTION BASE ── */
     section {
       position: relative;
       z-index: 1;
@@ -257,6 +252,125 @@
     .cert-card:hover { border-color: var(--green); transform: translateY(-2px); }
     .cert-card:hover::before { transform: scaleY(1); }
 
+    /* ── CREDLY BADGE CARD ── */
+    .cert-card.has-badge {
+      cursor: pointer;
+    }
+
+    .cert-emblem {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .cert-emblem-img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(0,255,136,0.2));
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .cert-card:hover .cert-emblem-img {
+      filter: drop-shadow(0 0 14px rgba(0,255,136,0.45));
+      transform: scale(1.05);
+    }
+
+    .cert-card.has-badge .badge-trigger {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--green);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .cert-card.has-badge .badge-trigger:hover { opacity: 0.7; }
+
+    .badge-trigger-icon {
+      width: 18px;
+      height: 18px;
+      opacity: 0.85;
+    }
+
+    /* Modal overlay */
+    .badge-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(10,12,15,0.92);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-modal-overlay.open {
+      display: flex;
+    }
+
+    .badge-modal {
+      background: var(--surface);
+      border: 1px solid var(--green);
+      padding: 2rem;
+      position: relative;
+      max-width: 340px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0,255,136,0.1);
+    }
+
+    .badge-modal-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--green);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge-modal-close {
+      position: absolute;
+      top: 0.75rem; right: 1rem;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: color 0.2s;
+    }
+
+    .badge-modal-close:hover { color: var(--green); }
+
+    .badge-embed-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 200px;
+    }
+
+    .badge-verify-link {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .badge-verify-link:hover { color: var(--green); border-color: var(--green); }
+
     .cert-icon {
       font-family: var(--mono);
       font-size: 0.65rem;
@@ -312,7 +426,6 @@
     }
 
     .writeup-item:first-child { border-top: 1px solid var(--border); }
-
     .writeup-item:hover { background: rgba(0,255,136,0.03); }
     .writeup-item:hover .writeup-title { color: var(--green); }
 
@@ -398,7 +511,6 @@
       margin-top: 0.4rem;
     }
 
-    /* ── FOOTER ── */
     footer {
       position: relative;
       z-index: 1;
@@ -433,7 +545,6 @@
 
     .social-links a:hover { color: var(--green); }
 
-    /* ── ANIMATIONS ── */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -444,7 +555,6 @@
       50%       { opacity: 0; }
     }
 
-    /* ── MOBILE ── */
     @media (max-width: 600px) {
       nav ul { gap: 1rem; }
       .about-grid { grid-template-columns: 1fr; }
@@ -488,13 +598,27 @@
 
     <div class="certs-grid">
 
-      <!-- ADD / EDIT YOUR CERTS BELOW -->
-
-      <div class="cert-card">
+      <!-- Network+ with Credly badge -->
+      <div class="cert-card has-badge" onclick="openBadge()">
         <div class="cert-icon">CompTIA</div>
+        <div class="cert-emblem">
+          <img
+            src="https://images.credly.com/images/c70ba73e-3c8a-46fa-9d60-4a9af94ad662/linkedin_thumb_blob"
+            alt="CompTIA Network+ Badge"
+            class="cert-emblem-img"
+          />
+        </div>
         <div class="cert-name">Network+</div>
         <div class="cert-issuer">CompTIA</div>
         <div class="cert-status earned">✓ EARNED</div>
+        <a class="badge-trigger" onclick="event.stopPropagation(); openBadge()">
+          <svg class="badge-trigger-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6 20c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M17 3l1.5 1.5M19 7h2M17 11l1.5-1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          View verified badge ↗
+        </a>
       </div>
 
       <div class="cert-card">
@@ -518,8 +642,6 @@
         <div class="cert-status planned">○ PLANNED</div>
       </div>
 
-      <!-- Duplicate a cert-card block above to add more -->
-
     </div>
   </section>
 
@@ -531,9 +653,6 @@
     <h2 class="section-title">Machine Writeups</h2>
 
     <div class="writeups-list">
-
-      <!-- ADD / EDIT YOUR WRITEUPS BELOW -->
-      <!-- Change href="#" to a link to your writeup page or PDF -->
 
       <a href="#" class="writeup-item">
         <div class="writeup-difficulty diff-easy">EASY</div>
@@ -571,8 +690,6 @@
         <div class="writeup-arrow">→</div>
       </a>
 
-      <!-- Duplicate a writeup-item block above to add more -->
-
     </div>
   </section>
 
@@ -585,7 +702,6 @@
 
     <div class="about-grid">
       <div class="about-text">
-        <!-- EDIT YOUR BIO HERE -->
         <p>
           I'm Pabz — an IT professional on a cybersecurity journey. I document my
           progress through HackTheBox machines, certifications, and hands-on labs.
@@ -602,7 +718,6 @@
       </div>
 
       <div class="stat-grid">
-        <!-- EDIT YOUR STATS HERE -->
         <div class="stat-box">
           <div class="stat-num">0</div>
           <div class="stat-label">HTB Machines</div>
@@ -627,12 +742,43 @@
   <footer>
     <p>pabzkindahacks.com — cybersecurity journey in progress</p>
     <div class="social-links">
-      <!-- REPLACE # WITH YOUR ACTUAL LINKS -->
       <a href="#">HTB Profile</a>
       <a href="#">GitHub</a>
       <a href="#">LinkedIn</a>
     </div>
   </footer>
 
-</body>
-</html>
+  <!-- ── CREDLY BADGE MODAL ── -->
+  <div class="badge-modal-overlay" id="badgeModal" onclick="closeBadge(event)">
+    <div class="badge-modal">
+      <button class="badge-modal-close" onclick="closeBadgeBtn()">✕</button>
+      <div class="badge-modal-label">// verified credential</div>
+      <div class="badge-embed-wrapper">
+        <div
+          data-iframe-width="150"
+          data-iframe-height="270"
+          data-share-badge-id="685510f8-7796-492a-82ce-2b893035f1ba"
+          data-share-badge-host="https://www.credly.com">
+        </div>
+      </div>
+      
+        class="badge-verify-link"
+        href="https://www.credly.com/badges/685510f8-7796-492a-82ce-2b893035f1ba/public_url"
+        target="_blank"
+        rel="noopener">
+        verify on credly.com ↗
+      </a>
+    </div>
+  </div>
+
+  <script>
+    let credlyLoaded = false;
+
+    function openBadge() {
+      document.getElementById('badgeModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (!credlyLoaded) {
+        const script = document.createElement('script');
+        script.src = '//cdn.credly.com/assets/utilities/embed.js';
+        script.async = true;
+        document.body.appendChild(script);
