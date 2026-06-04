@@ -1,807 +1,807 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pabzkindahacks</title>
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #0a0c0f;
-      --surface: #0f1318;
-      --border: #1e2530;
-      --green: #00ff88;
-      --green-dim: #00cc6a;
-      --cyan: #00d4ff;
-      --red: #ff4466;
-      --text: #c8d0dc;
-      --muted: #5a6478;
-      --mono: 'Share Tech Mono', monospace;
-      --sans: 'Syne', sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.4;
-    }
-
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0,255,136,0.015) 2px,
-        rgba(0,255,136,0.015) 4px
-      );
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.2rem 2rem;
-      background: rgba(10,12,15,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: var(--mono);
-      font-size: 1rem;
-      color: var(--green);
-      letter-spacing: 0.05em;
-    }
-
-    .nav-logo span { color: var(--muted); }
-
-    nav ul {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    nav a {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-decoration: none;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-
-    nav a:hover { color: var(--green); }
-
-    .hero {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 8rem 2rem 4rem;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .hero-tag {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--green);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.6s ease forwards 0.2s;
-    }
-
-    .hero h1 {
-      font-family: var(--sans);
-      font-size: clamp(3rem, 10vw, 6rem);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.6s ease forwards 0.4s;
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--green);
-    }
-
-    .hero-sub {
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.8;
-      max-width: 480px;
-      opacity: 0;
-      animation: fadeUp 0.6s ease forwards 0.6s;
-    }
-
-    .hero-sub .cursor {
-      display: inline-block;
-      width: 8px;
-      height: 1em;
-      background: var(--green);
-      margin-left: 2px;
-      animation: blink 1s step-end infinite;
-      vertical-align: text-bottom;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      margin-top: 3rem;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.6s ease forwards 0.8s;
-    }
-
-    .btn {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.9rem 2rem;
-      border: 1px solid var(--green);
-      color: var(--green);
-      background: transparent;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .btn:hover { background: var(--green); color: var(--bg); }
-
-    .btn-ghost {
-      border-color: var(--border);
-      color: var(--muted);
-    }
-
-    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); background: transparent; }
-
-    section {
-      position: relative;
-      z-index: 1;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 5rem 2rem;
-    }
-
-    .section-label {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--green);
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
-
-    .section-title {
-      font-family: var(--sans);
-      font-size: clamp(1.8rem, 5vw, 2.8rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 3rem;
-    }
-
-    .divider {
-      width: 100%;
-      height: 1px;
-      background: var(--border);
-      margin: 0 auto;
-    }
-
-    /* ── CERTS ── */
-    .certs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1rem;
-    }
-
-    .cert-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1.5rem;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.2s, transform 0.2s;
-      cursor: default;
-    }
-
-    .cert-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 3px;
-      height: 100%;
-      background: var(--green);
-      transform: scaleY(0);
-      transform-origin: bottom;
-      transition: transform 0.3s ease;
-    }
-
-    .cert-card:hover { border-color: var(--green); transform: translateY(-2px); }
-    .cert-card:hover::before { transform: scaleY(1); }
-
-    /* ── CREDLY BADGE CARD ── */
-    .cert-card.has-badge {
-      cursor: pointer;
-    }
-
-    .cert-emblem {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 0.75rem 0 1rem;
-    }
-
-    .cert-emblem-img {
-      width: 90px;
-      height: 90px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 8px rgba(0,255,136,0.2));
-      transition: filter 0.3s ease, transform 0.3s ease;
-    }
-
-    .cert-card:hover .cert-emblem-img {
-      filter: drop-shadow(0 0 14px rgba(0,255,136,0.45));
-      transform: scale(1.05);
-    }
-
-    .cert-card.has-badge .badge-trigger {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 1rem;
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--green);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: opacity 0.2s;
-    }
-
-    .cert-card.has-badge .badge-trigger:hover { opacity: 0.7; }
-
-    .badge-trigger-icon {
-      width: 18px;
-      height: 18px;
-      opacity: 0.85;
-    }
-
-    /* Modal overlay */
-    .badge-modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(10,12,15,0.92);
-      backdrop-filter: blur(8px);
-      align-items: center;
-      justify-content: center;
-    }
-
-    .badge-modal-overlay.open {
-      display: flex;
-    }
-
-    .badge-modal {
-      background: var(--surface);
-      border: 1px solid var(--green);
-      padding: 2rem;
-      position: relative;
-      max-width: 340px;
-      width: 90%;
-      text-align: center;
-      box-shadow: 0 0 40px rgba(0,255,136,0.1);
-    }
-
-    .badge-modal-label {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--green);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-    }
-
-    .badge-modal-close {
-      position: absolute;
-      top: 0.75rem; right: 1rem;
-      font-family: var(--mono);
-      font-size: 0.9rem;
-      color: var(--muted);
-      cursor: pointer;
-      background: none;
-      border: none;
-      transition: color 0.2s;
-    }
-
-    .badge-modal-close:hover { color: var(--green); }
-
-    .badge-embed-wrapper {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 200px;
-    }
-
-    .badge-verify-link {
-      display: inline-block;
-      margin-top: 1.25rem;
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--muted);
-      text-decoration: none;
-      letter-spacing: 0.08em;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2px;
-      transition: color 0.2s, border-color 0.2s;
-    }
-
-    .badge-verify-link:hover { color: var(--green); border-color: var(--green); }
-
-    .cert-icon {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--green);
-      background: rgba(0,255,136,0.08);
-      display: inline-block;
-      padding: 0.3rem 0.6rem;
-      letter-spacing: 0.1em;
-      margin-bottom: 1rem;
-    }
-
-    .cert-name {
-      font-family: var(--sans);
-      font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .cert-issuer {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .cert-status {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      margin-top: 1rem;
-    }
-
-    .cert-status.earned { color: var(--green); }
-    .cert-status.in-progress { color: var(--cyan); }
-    .cert-status.planned { color: var(--muted); }
-
-    /* ── WRITEUPS ── */
-    .writeups-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .writeup-item {
-      display: grid;
-      grid-template-columns: 60px 1fr auto;
-      align-items: center;
-      gap: 1.5rem;
-      padding: 1.25rem 0;
-      border-bottom: 1px solid var(--border);
-      text-decoration: none;
-      color: inherit;
-      transition: background 0.15s;
-    }
-
-    .writeup-item:first-child { border-top: 1px solid var(--border); }
-    .writeup-item:hover { background: rgba(0,255,136,0.03); }
-    .writeup-item:hover .writeup-title { color: var(--green); }
-
-    .writeup-difficulty {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      font-weight: bold;
-      letter-spacing: 0.1em;
-      text-align: center;
-      padding: 0.3rem 0.5rem;
-    }
-
-    .diff-easy { color: var(--green); border: 1px solid var(--green); background: rgba(0,255,136,0.07); }
-    .diff-medium { color: #ffaa00; border: 1px solid #ffaa00; background: rgba(255,170,0,0.07); }
-    .diff-hard { color: var(--red); border: 1px solid var(--red); background: rgba(255,68,102,0.07); }
-    .diff-insane { color: var(--cyan); border: 1px solid var(--cyan); background: rgba(0,212,255,0.07); }
-
-    .writeup-title {
-      font-family: var(--sans);
-      font-weight: 700;
-      font-size: 1rem;
-      transition: color 0.2s;
-    }
-
-    .writeup-meta {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 0.25rem;
-    }
-
-    .writeup-arrow {
-      font-family: var(--mono);
-      color: var(--muted);
-      font-size: 0.9rem;
-      transition: color 0.2s, transform 0.2s;
-    }
-
-    .writeup-item:hover .writeup-arrow { color: var(--green); transform: translateX(4px); }
-
-    /* ── ABOUT ── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-    }
-
-    .about-text {
-      font-size: 0.95rem;
-      line-height: 1.8;
-      color: var(--text);
-    }
-
-    .about-text p + p { margin-top: 1rem; }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      align-content: start;
-    }
-
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1.25rem;
-    }
-
-    .stat-num {
-      font-family: var(--mono);
-      font-size: 2rem;
-      color: var(--green);
-      font-weight: bold;
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-top: 0.4rem;
-    }
-
-    footer {
-      position: relative;
-      z-index: 1;
-      border-top: 1px solid var(--border);
-      padding: 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    footer p {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .social-links {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    .social-links a {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-decoration: none;
-      letter-spacing: 0.08em;
-      transition: color 0.2s;
-    }
-
-    .social-links a:hover { color: var(--green); }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0; }
-    }
-
-    @media (max-width: 600px) {
-      nav ul { gap: 1rem; }
-      .about-grid { grid-template-columns: 1fr; }
-      .writeup-item { grid-template-columns: 50px 1fr auto; gap: 0.75rem; }
-      footer { flex-direction: column; gap: 1rem; text-align: center; }
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pabzkindahacks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0c0f;
+      --surface: #0f1318;
+      --border: #1e2530;
+      --green: #00ff88;
+      --green-dim: #00cc6a;
+      --cyan: #00d4ff;
+      --red: #ff4466;
+      --text: #c8d0dc;
+      --muted: #5a6478;
+      --mono: 'Share Tech Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,255,136,0.015) 2px,
+        rgba(0,255,136,0.015) 4px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2rem;
+      background: rgba(10,12,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--green);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-logo span { color: var(--muted); }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    nav a {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--green); }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 2rem 4rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--green);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.2s;
+    }
+
+    .hero h1 {
+      font-family: var(--sans);
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.4s;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green);
+    }
+
+    .hero-sub {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 480px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.6s;
+    }
+
+    .hero-sub .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1em;
+      background: var(--green);
+      margin-left: 2px;
+      animation: blink 1s step-end infinite;
+      vertical-align: text-bottom;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.8s;
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border: 1px solid var(--green);
+      color: var(--green);
+      background: transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn:hover { background: var(--green); color: var(--bg); }
+
+    .btn-ghost {
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); background: transparent; }
+
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--green);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--sans);
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 0 auto;
+    }
+
+    /* ── CERTS ── */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: default;
+    }
+
+    .cert-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--green);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s ease;
+    }
+
+    .cert-card:hover { border-color: var(--green); transform: translateY(-2px); }
+    .cert-card:hover::before { transform: scaleY(1); }
+
+    /* ── CREDLY BADGE CARD ── */
+    .cert-card.has-badge {
+      cursor: pointer;
+    }
+
+    .cert-emblem {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .cert-emblem-img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(0,255,136,0.2));
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .cert-card:hover .cert-emblem-img {
+      filter: drop-shadow(0 0 14px rgba(0,255,136,0.45));
+      transform: scale(1.05);
+    }
+
+    .cert-card.has-badge .badge-trigger {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--green);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .cert-card.has-badge .badge-trigger:hover { opacity: 0.7; }
+
+    .badge-trigger-icon {
+      width: 18px;
+      height: 18px;
+      opacity: 0.85;
+    }
+
+    /* Modal overlay */
+    .badge-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(10,12,15,0.92);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-modal-overlay.open {
+      display: flex;
+    }
+
+    .badge-modal {
+      background: var(--surface);
+      border: 1px solid var(--green);
+      padding: 2rem;
+      position: relative;
+      max-width: 340px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0,255,136,0.1);
+    }
+
+    .badge-modal-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--green);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge-modal-close {
+      position: absolute;
+      top: 0.75rem; right: 1rem;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: color 0.2s;
+    }
+
+    .badge-modal-close:hover { color: var(--green); }
+
+    .badge-embed-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 200px;
+    }
+
+    .badge-verify-link {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .badge-verify-link:hover { color: var(--green); border-color: var(--green); }
+
+    .cert-icon {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--green);
+      background: rgba(0,255,136,0.08);
+      display: inline-block;
+      padding: 0.3rem 0.6rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .cert-name {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .cert-issuer {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .cert-status {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      margin-top: 1rem;
+    }
+
+    .cert-status.earned { color: var(--green); }
+    .cert-status.in-progress { color: var(--cyan); }
+    .cert-status.planned { color: var(--muted); }
+
+    /* ── WRITEUPS ── */
+    .writeups-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .writeup-item {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s;
+    }
+
+    .writeup-item:first-child { border-top: 1px solid var(--border); }
+    .writeup-item:hover { background: rgba(0,255,136,0.03); }
+    .writeup-item:hover .writeup-title { color: var(--green); }
+
+    .writeup-difficulty {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      text-align: center;
+      padding: 0.3rem 0.5rem;
+    }
+
+    .diff-easy { color: var(--green); border: 1px solid var(--green); background: rgba(0,255,136,0.07); }
+    .diff-medium { color: #ffaa00; border: 1px solid #ffaa00; background: rgba(255,170,0,0.07); }
+    .diff-hard { color: var(--red); border: 1px solid var(--red); background: rgba(255,68,102,0.07); }
+    .diff-insane { color: var(--cyan); border: 1px solid var(--cyan); background: rgba(0,212,255,0.07); }
+
+    .writeup-title {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+
+    .writeup-meta {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .writeup-arrow {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .writeup-item:hover .writeup-arrow { color: var(--green); transform: translateX(4px); }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .about-text p + p { margin-top: 1rem; }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+    }
+
+    .stat-num {
+      font-family: var(--mono);
+      font-size: 2rem;
+      color: var(--green);
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.4rem;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    footer p {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .social-links a {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+
+    .social-links a:hover { color: var(--green); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      nav ul { gap: 1rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .writeup-item { grid-template-columns: 50px 1fr auto; gap: 0.75rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <div class="nav-logo">pabz<span>/</span>kindahacks</div>
-    <ul>
-      <li><a href="#certs">Certs</a></li>
-      <li><a href="#writeups">Writeups</a></li>
-      <li><a href="#about">About</a></li>
-    </ul>
-  </nav>
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">pabz<span>/</span>kindahacks</div>
+    <ul>
+      <li><a href="#certs">Certs</a></li>
+      <li><a href="#writeups">Writeups</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
 
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-tag">// cybersecurity portfolio</div>
-    <h1>pabz<br><em>kinda</em><br>hacks.</h1>
-    <p class="hero-sub">
-      Documenting the journey through certs, CTFs, and HackTheBox machines.
-      One shell at a time.<span class="cursor"></span>
-    </p>
-    <div class="hero-cta">
-      <a href="#writeups" class="btn">View Writeups</a>
-      <a href="#certs" class="btn btn-ghost">My Certs</a>
-    </div>
-  </div>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">// cybersecurity portfolio</div>
+    <h1>pabz<br><em>kinda</em><br>hacks.</h1>
+    <p class="hero-sub">
+      Documenting the journey through certs, CTFs, and HackTheBox machines.
+      One shell at a time.<span class="cursor"></span>
+    </p>
+    <div class="hero-cta">
+      <a href="#writeups" class="btn">View Writeups</a>
+      <a href="#certs" class="btn btn-ghost">My Certs</a>
+    </div>
+  </div>
 
-  <div class="divider"></div>
+  <div class="divider"></div>
 
-  <!-- CERTS -->
-  <section id="certs">
-    <div class="section-label">// credentials</div>
-    <h2 class="section-title">Certifications</h2>
+  <!-- CERTS -->
+  <section id="certs">
+    <div class="section-label">// credentials</div>
+    <h2 class="section-title">Certifications</h2>
 
-    <div class="certs-grid">
+    <div class="certs-grid">
 
-      <!-- Network+ with Credly badge -->
-      <div class="cert-card has-badge">
-        <div class="cert-icon">CompTIA</div>
-        <div class="cert-emblem">
-          <img
-            src="https://images.credly.com/images/c70ba73e-3c8a-46fa-9d60-4a9af94ad662/linkedin_thumb_blob"
-            alt="CompTIA Network+ Badge"
-            class="cert-emblem-img"
-          />
-        </div>
-        <div class="cert-name">Network+</div>
-        <div class="cert-issuer">CompTIA</div>
-        <div class="cert-status earned">✓ EARNED</div>
-        <a class="badge-trigger" href="javascript:void(0)" onclick="openBadge()">
-          <svg class="badge-trigger-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M6 20c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M17 3l1.5 1.5M19 7h2M17 11l1.5-1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-          </svg>
-          View verified badge ↗
-        </a>
-      </div>
+      <!-- Network+ with Credly badge -->
+      <div class="cert-card has-badge">
+        <div class="cert-icon">CompTIA</div>
+        <div class="cert-emblem">
+          <img
+            src="https://images.credly.com/images/c70ba73e-3c8a-46fa-9d60-4a9af94ad662/linkedin_thumb_blob"
+            alt="CompTIA Network+ Badge"
+            class="cert-emblem-img"
+          />
+        </div>
+        <div class="cert-name">Network+</div>
+        <div class="cert-issuer">CompTIA</div>
+        <div class="cert-status earned">✓ EARNED</div>
+        <a class="badge-trigger" href="javascript:void(0)" onclick="openBadge()">
+          <svg class="badge-trigger-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6 20c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M17 3l1.5 1.5M19 7h2M17 11l1.5-1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          View verified badge ↗
+        </a>
+      </div>
 
-      <div class="cert-card">
-        <div class="cert-icon">CompTIA</div>
-        <div class="cert-name">Security+</div>
-        <div class="cert-issuer">CompTIA</div>
-        <div class="cert-status in-progress">⟳ IN PROGRESS</div>
-      </div>
+      <div class="cert-card">
+        <div class="cert-icon">CompTIA</div>
+        <div class="cert-name">Security+</div>
+        <div class="cert-issuer">CompTIA</div>
+        <div class="cert-status in-progress">⟳ IN PROGRESS</div>
+      </div>
 
-      <div class="cert-card">
-        <div class="cert-icon">eLearnSec</div>
-        <div class="cert-name">eJPT</div>
-        <div class="cert-issuer">eLearnSecurity</div>
-        <div class="cert-status in-progress">⟳ IN PROGRESS</div>
-      </div>
+      <div class="cert-card">
+        <div class="cert-icon">eLearnSec</div>
+        <div class="cert-name">eJPT</div>
+        <div class="cert-issuer">eLearnSecurity</div>
+        <div class="cert-status in-progress">⟳ IN PROGRESS</div>
+      </div>
 
-      <div class="cert-card">
-        <div class="cert-icon">OffSec</div>
-        <div class="cert-name">OSCP</div>
-        <div class="cert-issuer">Offensive Security</div>
-        <div class="cert-status planned">○ PLANNED</div>
-      </div>
+      <div class="cert-card">
+        <div class="cert-icon">OffSec</div>
+        <div class="cert-name">OSCP</div>
+        <div class="cert-issuer">Offensive Security</div>
+        <div class="cert-status planned">○ PLANNED</div>
+      </div>
 
-    </div>
-  </section>
+    </div>
+  </section>
 
-  <div class="divider"></div>
+  <div class="divider"></div>
 
-  <!-- WRITEUPS -->
-  <section id="writeups">
-    <div class="section-label">// hackthebox</div>
-    <h2 class="section-title">Machine Writeups</h2>
+  <!-- WRITEUPS -->
+  <section id="writeups">
+    <div class="section-label">// hackthebox</div>
+    <h2 class="section-title">Machine Writeups</h2>
 
-    <div class="writeups-list">
+    <div class="writeups-list">
 
-      <a href="#" class="writeup-item">
-        <div class="writeup-difficulty diff-easy">EASY</div>
-        <div>
-          <div class="writeup-title">Lame</div>
-          <div class="writeup-meta">Linux · Samba exploit · 2025-01-12</div>
-        </div>
-        <div class="writeup-arrow">→</div>
-      </a>
+      <a href="#" class="writeup-item">
+        <div class="writeup-difficulty diff-easy">EASY</div>
+        <div>
+          <div class="writeup-title">Lame</div>
+          <div class="writeup-meta">Linux · Samba exploit · 2025-01-12</div>
+        </div>
+        <div class="writeup-arrow">→</div>
+      </a>
 
-      <a href="#" class="writeup-item">
-        <div class="writeup-difficulty diff-medium">MED</div>
-        <div>
-          <div class="writeup-title">Sau</div>
-          <div class="writeup-meta">Linux · SSRF + RCE · 2025-02-04</div>
-        </div>
-        <div class="writeup-arrow">→</div>
-      </a>
+      <a href="#" class="writeup-item">
+        <div class="writeup-difficulty diff-medium">MED</div>
+        <div>
+          <div class="writeup-title">Sau</div>
+          <div class="writeup-meta">Linux · SSRF + RCE · 2025-02-04</div>
+        </div>
+        <div class="writeup-arrow">→</div>
+      </a>
 
-      <a href="#" class="writeup-item">
-        <div class="writeup-difficulty diff-hard">HARD</div>
-        <div>
-          <div class="writeup-title">Hackback</div>
-          <div class="writeup-meta">Windows · Active Directory · 2025-03-18</div>
-        </div>
-        <div class="writeup-arrow">→</div>
-      </a>
+      <a href="#" class="writeup-item">
+        <div class="writeup-difficulty diff-hard">HARD</div>
+        <div>
+          <div class="writeup-title">Hackback</div>
+          <div class="writeup-meta">Windows · Active Directory · 2025-03-18</div>
+        </div>
+        <div class="writeup-arrow">→</div>
+      </a>
 
-      <a href="#" class="writeup-item">
-        <div class="writeup-difficulty diff-insane">INS</div>
-        <div>
-          <div class="writeup-title">Derailed</div>
-          <div class="writeup-meta">Linux · XSS + Prototype Pollution · 2025-04-01</div>
-        </div>
-        <div class="writeup-arrow">→</div>
-      </a>
+      <a href="#" class="writeup-item">
+        <div class="writeup-difficulty diff-insane">INS</div>
+        <div>
+          <div class="writeup-title">Derailed</div>
+          <div class="writeup-meta">Linux · XSS + Prototype Pollution · 2025-04-01</div>
+        </div>
+        <div class="writeup-arrow">→</div>
+      </a>
 
-    </div>
-  </section>
+    </div>
+  </section>
 
-  <div class="divider"></div>
+  <div class="divider"></div>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-label">// whoami</div>
-    <h2 class="section-title">About</h2>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">// whoami</div>
+    <h2 class="section-title">About</h2>
 
-    <div class="about-grid">
-      <div class="about-text">
-        <p>
-          I'm Pabz — an IT professional on a cybersecurity journey. I document my
-          progress through HackTheBox machines, certifications, and hands-on labs.
-        </p>
-        <p>
-          My focus areas include penetration testing, Active Directory exploitation,
-          and web application security. Always learning, always breaking things
-          (ethically).
-        </p>
-        <p>
-          This site is my public notebook — raw notes, walkthroughs, and the
-          occasional rabbit hole.
-        </p>
-      </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm Pabz — an IT professional on a cybersecurity journey. I document my
+          progress through HackTheBox machines, certifications, and hands-on labs.
+        </p>
+        <p>
+          My focus areas include penetration testing, Active Directory exploitation,
+          and web application security. Always learning, always breaking things
+          (ethically).
+        </p>
+        <p>
+          This site is my public notebook — raw notes, walkthroughs, and the
+          occasional rabbit hole.
+        </p>
+      </div>
 
-      <div class="stat-grid">
-        <div class="stat-box">
-          <div class="stat-num">0</div>
-          <div class="stat-label">HTB Machines</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">0</div>
-          <div class="stat-label">Certs Earned</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">0</div>
-          <div class="stat-label">Writeups</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">∞</div>
-          <div class="stat-label">Rabbit Holes</div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num">0</div>
+          <div class="stat-label">HTB Machines</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">0</div>
+          <div class="stat-label">Certs Earned</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">0</div>
+          <div class="stat-label">Writeups</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Rabbit Holes</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <p>pabzkindahacks.com — cybersecurity journey in progress</p>
-    <div class="social-links">
-      <a href="#">HTB Profile</a>
-      <a href="#">GitHub</a>
-      <a href="#">LinkedIn</a>
-    </div>
-  </footer>
+  <!-- FOOTER -->
+  <footer>
+    <p>pabzkindahacks.com — cybersecurity journey in progress</p>
+    <div class="social-links">
+      <a href="#">HTB Profile</a>
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </footer>
 
-  <!-- ── CREDLY BADGE MODAL ── -->
-  <div class="badge-modal-overlay" id="badgeModal" onclick="closeBadge(event)">
-    <div class="badge-modal">
-      <button class="badge-modal-close" onclick="closeBadgeBtn()">✕</button>
-      <div class="badge-modal-label">// verified credential</div>
-      <div class="badge-embed-wrapper">
-        <div
-          data-iframe-width="150"
-          data-iframe-height="270"
-          data-share-badge-id="685510f8-7796-492a-82ce-2b893035f1ba"
-          data-share-badge-host="https://www.credly.com">
-        </div>
-      </div>
-      <a
-        class="badge-verify-link"
-        href="https://www.credly.com/badges/685510f8-7796-492a-82ce-2b893035f1ba/public_url"
-        target="_blank"
-        rel="noopener">
-        verify on credly.com ↗
-      </a>
-    </div>
-  </div>
+  <!-- ── CREDLY BADGE MODAL ── -->
+  <div class="badge-modal-overlay" id="badgeModal" onclick="closeBadge(event)">
+    <div class="badge-modal">
+      <button class="badge-modal-close" onclick="closeBadgeBtn()">✕</button>
+      <div class="badge-modal-label">// verified credential</div>
+      <div class="badge-embed-wrapper">
+        <div
+          data-iframe-width="150"
+          data-iframe-height="270"
+          data-share-badge-id="685510f8-7796-492a-82ce-2b893035f1ba"
+          data-share-badge-host="https://www.credly.com">
+        </div>
+      </div>
+      <a
+        class="badge-verify-link"
+        href="https://www.credly.com/badges/685510f8-7796-492a-82ce-2b893035f1ba/public_url"
+        target="_blank"
+        rel="noopener">
+        verify on credly.com ↗
+      </a>
+    </div>
+  </div>
 
-  <!-- Credly embed script (loads lazily when modal opens) -->
-  <script>
-    let credlyLoaded = false;
+  <!-- Credly embed script (loads lazily when modal opens) -->
+  <script>
+    let credlyLoaded = false;
 
-    function openBadge() {
-      document.getElementById('badgeModal').classList.add('open');
-      document.body.style.overflow = 'hidden';
-      if (!credlyLoaded) {
-        const script = document.createElement('script');
-        script.src = '//cdn.credly.com/assets/utilities/embed.js';
-        script.async = true;
-        document.body.appendChild(script);
-        credlyLoaded = true;
-      }
-    }
+    function openBadge() {
+      document.getElementById('badgeModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (!credlyLoaded) {
+        const script = document.createElement('script');
+        script.src = '//cdn.credly.com/assets/utilities/embed.js';
+        script.async = true;
+        document.body.appendChild(script);
+        credlyLoaded = true;
+      }
+    }
 
-    function closeBadge(e) {
-      if (e.target === document.getElementById('badgeModal')) {
-        closeBadgeBtn();
-      }
-    }
+    function closeBadge(e) {
+      if (e.target === document.getElementById('badgeModal')) {
+        closeBadgeBtn();
+      }
+    }
 
-    function closeBadgeBtn() {
-      document.getElementById('badgeModal').classList.remove('open');
-      document.body.style.overflow = '';
-    }
+    function closeBadgeBtn() {
+      document.getElementById('badgeModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
 
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeBadgeBtn();
-    });
-  </script>
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeBadgeBtn();
+    });
+  </script>
 
 </body>
 </html>
